@@ -1,0 +1,4 @@
+// npm i -D typescript nodemo
+n ts-node @types/node
+
+//npx tsc --init
