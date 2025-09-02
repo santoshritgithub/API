@@ -1,12 +1,37 @@
-import { config } from "dotenv";
-import app from "./src/app.js";  
+import dotenv from "dotenv";
+dotenv.config(); // 👈 must be first
 
-const startServer = () => {
-  const port = config.port || 3000;
+import express from "express";
+import mongoose from "mongoose";
 
-  app.listen(port, () => {
-    console.log(`Server is running on port: ${port}`);
-  });
+const app = express();
+app.use(express.json());
+
+// ✅ Read values from .env
+const MONGO_URI = process.env.MONGO_URI;
+const PORT = process.env.PORT || 3000;
+
+// Connect MongoDB
+const connectDB = async () => {
+  try {
+    await mongoose.connect(MONGO_URI, {
+      useNewUrlParser: true,
+      useUnifiedTopology: true,
+    });
+    console.log("✅ MongoDB Connected Successfully");
+  } catch (err) {
+    console.error("❌ MongoDB connection error:", err.message);
+    process.exit(1); // Exit on failure
+  }
 };
 
-startServer();
+connectDB();
+
+// Test route
+app.get("/", (req, res) => {
+  res.send("Hello from MongoDB + Express 🚀");
+});
+
+app.listen(PORT, () => {
+  console.log(`🚀 Server running on http://localhost:${PORT}`);
+});
