@@ -1,44 +1,35 @@
 {
-  // Visit https://aka.ms/tsconfig to read more about this file
   "compilerOptions": {
-    // File Layout
-    // "rootDir": "./src",
-    // "outDir": "./dist",
+    /* File & Output */
+    "rootDir": "./src",               // where your .ts files live
+    "outDir": "./dist",               // compiled .js files go here
 
-    // Environment Settings
-    // See also https://aka.ms/tsconfig/module
-    "module": "nodenext",
-    "target": "esnext",
-    "types": [],
-    // For nodejs:
-    // "lib": ["esnext"],
-    // "types": ["node"],
-    // and npm install -D @types/node
+    /* Module System */
+    "module": "nodenext",             // allows ES modules
+    "moduleResolution": "nodenext",   // resolves ESM imports
+    "target": "esnext",               // modern JS features
+    "esModuleInterop": true,          // makes default import work with commonjs packages
+    "resolveJsonModule": true,        // allow importing .json files
 
-    // Other Outputs
+    /* Source Maps & Declarations */
     "sourceMap": true,
     "declaration": true,
     "declarationMap": true,
 
-    // Stricter Typechecking Options
+    /* Strictness */
+    "strict": true,
     "noUncheckedIndexedAccess": true,
     "exactOptionalPropertyTypes": true,
-
-    // Style Options
-    // "noImplicitReturns": true,
-    // "noImplicitOverride": true,
-    // "noUnusedLocals": true,
-    // "noUnusedParameters": true,
-    // "noFallthroughCasesInSwitch": true,
-    // "noPropertyAccessFromIndexSignature": true,
-
-    // Recommended Options
-    "strict": true,
-    "jsx": "react-jsx",
-    "verbatimModuleSyntax": true,
-    "isolatedModules": true,
-    "noUncheckedSideEffectImports": true,
-    "moduleDetection": "force",
     "skipLibCheck": true,
-  }
+
+    /* Module Detection */
+    "isolatedModules": true,
+    "verbatimModuleSyntax": true,
+    "moduleDetection": "force",
+
+    /* Types */
+    "types": ["node"]                 // for Node.js globals
+  },
+  "include": ["src"],                 // compile only files inside src/
+  "exclude": ["node_modules", "dist"] // don’t compile these
 }
